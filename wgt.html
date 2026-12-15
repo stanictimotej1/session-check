@@ -1,0 +1,318 @@
+<!DOCTYPE html><html><head><link href="https://vjs.zencdn.net/8.23.3/video-js.css" rel="stylesheet"><!-- If you'd like to support IE8 (for Video.js versions prior to v7)--><!-- <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>--><style>body{
+    font-family: sans-serif;
+}
+#wuc-player-wrapper{
+    position: relative;
+    overflow: hidden;
+}
+.vjs-big-play-button{
+    display: none !important;
+}
+#play{
+    display: block;
+    position: absolute;
+    width: 21%;
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0px 0px 12px rgba(255, 255, 255, 0.7));
+    z-index: 99;
+    cursor: pointer;
+}
+#play img{
+    width: 100%;
+}
+.play-hide{
+    display: none;
+}
+.vjs-has-started #play {
+    display: none;
+}
+.vjs-logo {
+    display: block;
+    position: absolute;
+    top: 0px;
+    right: 1px;
+    width: 14.5% !important;
+    max-width: 15% !important;
+}
+.vjs-logo img{
+    display: inline;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+.vjs-logo-hide {
+    display: none;
+}
+.vjs-poster {
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.vjs-poster img {
+    -o-object-fit: cover;
+    object-fit: cover;
+}
+.val-container{
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2;
+}
+.val-container img.val{
+    display: block;
+    width: 100%;
+}
+.val-container-hide{
+    display: none;
+}
+.vjs-has-started.vjs-user-inactive.vjs-playing .val-container {
+    visibility: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: visibility 1s, opacity 1s;
+}
+.vjs-has-started .val-container {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0.1s, opacity 0.1s;
+    bottom: 3em;
+}
+.info{
+    display: none;
+    position: absolute;
+    width: 3%;
+    bottom: 8%;
+    left: 1%;
+    z-index: 99;
+    filter: drop-shadow(0px 0px 7px rgba(0, 0, 0, 0.7));
+}
+.info img{
+    width: 100%;
+    max-width: 100%;
+}
+#booking{
+    display: none;
+    position: absolute;
+    width: 3%;
+    bottom: 8%;
+    left: 1%;
+    z-index: 99;
+    filter: drop-shadow(0px 0px 7px rgba(0, 0, 0, 0.7));
+}
+#booking img{
+    width: 100%;
+    max-width: 100%;
+}
+#timelaps{
+    display: none;
+    position: absolute;
+    width: 3%;
+    bottom: 8%;
+    left: 5%;
+    z-index: 99;
+    filter: drop-shadow(0px 0px 7px rgba(0, 0, 0, 0.7));
+}
+#timelaps img{
+    width: 100%;
+    max-width: 100%;
+}
+.partners-logos{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 14%;
+    width: 14%;
+    position: absolute;
+    bottom: 8%;
+    left: 17%;
+    z-index: 99;
+    color: #fff;
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 1vw;
+    text-align: center;
+    text-shadow: 0 0 0.3em black;
+}
+.partners-logos p{
+    margin: 0 0 0.5em 0;
+}
+#partner-logo-wrap{
+    display: block;
+    width: 50%;
+}
+#partner-logo{
+    background-color: #ffffff;
+    border-radius: 8%;
+    width: 100%;
+    max-width: 100%;
+    padding-top: 100%;
+    position: relative;
+}
+#partner-logo .partner-img-wrap{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 80%;
+    display: flex;
+}
+#partner-logo a{
+    line-height: 0;
+}
+#partner-logo img{
+    width: 100%;
+    max-width: 100%;
+}
+#host-logo-wrap{
+    display: block;
+    width: 50%;
+}
+#host-logo{
+    background-color: #ffffff;
+    border-radius: 8%;
+    width: 100%;
+    max-width: 100%;
+    padding-top: 100%;
+    position: relative;
+}
+#host-logo .host-img-wrap{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 80%;
+    display: flex;
+}
+#host-logo a{
+    line-height: 0;
+}
+#host-logo img{
+    width: 100%;
+    max-width: 100%;
+}
+#sponsor-logo-wrap{
+    display: flex;
+    position: absolute;
+    width: 15%;
+    bottom: 3em;
+    right: 1%;
+    z-index: 99;
+    margin-bottom: 1%;
+    justify-content: flex-end;
+}
+#sponsor-logo-wrap p{
+    font-size: 1vw;
+    text-align: center;
+    color: #ffffff;
+    font-family: sans-serif;
+    font-weight: bold;
+    text-shadow: 0 0 0.3em black;
+    margin-bottom: 1em;
+}
+#sponsor-logo{
+    max-width: 100%;
+    position: relative;
+}
+#sponsor-logo .sponsor-img-wrap{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+#sponsor-logo .sponsor-img-wrap a{
+    line-height: 0;
+}
+#sponsor-logo img{
+    width: 100%;
+    max-width: 100%;
+}</style></head><body><div id="wuc-player-wrapper"><div class="play-hide" id="play"><a target="_blank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMy4yMTY1IiBoZWlnaHQ9IjEyLjQ5NDkiIHZpZXdCb3g9IjAgMCAyMy4yMTY1IDEyLjQ5NDkiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMTM4NDczO30uY2xzLTJ7ZmlsbDojMTI5MzgzO30uY2xzLTN7ZmlsbDojZmZmO30uY2xzLTR7ZmlsbDpub25lO30uY2xzLTV7aXNvbGF0aW9uOmlzb2xhdGU7fTwvc3R5bGU+PC9kZWZzPjxnIGlkPSJMYXllcl8yIiBkYXRhLW5hbWU9IkxheWVyIDIiPjxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjAuMTA2NCw5LjM1NzVIOS44NDg1YTMuMTA4NywzLjEwODcsMCwwLDEtMy4xMS0zLjExaDBhMy4xMDg3LDMuMTA4NywwLDAsMSwzLjExLTMuMTFIMjAuMTA2NGEzLjEwODgsMy4xMDg4LDAsMCwxLDMuMTEsMy4xMWgwQTMuMTQ0MiwzLjE0NDIsMCwwLDEsMjAuMTA2NCw5LjM1NzVaIi8+PGNpcmNsZSBjbGFzcz0iY2xzLTIiIGN4PSI2LjI0NzUiIGN5PSI2LjI0NzUiIHI9IjYuMjQ3NSIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTQuMTQ2NywzLjYyODRWOC44MTE5YS4yNTI3LjI1MjcsMCwwLDAsLjM4MTkuMjE4Mkw5LjAwMjgsNi40MTFhLjI4LjI4LDAsMCwwLDAtLjQ2MzhMNC41Mjg2LDMuMzgyOEEuMjc1Ny4yNzU3LDAsMCwwLDQuMTQ2NywzLjYyODRaIi8+PHJlY3QgY2xhc3M9ImNscy00IiB4PSIxMy40MjI1IiB5PSI1LjA0NyIgd2lkdGg9IjkuNTQ4NiIgaGVpZ2h0PSIzLjQzNzUiLz48ZyBjbGFzcz0iY2xzLTUiPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTEzLjc0MjUsNS4xOTM0aC40Mjg3VjcuMTRoMS4yMDdWNy41MDJIMTMuNzQyNVoiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik0xNS43MTgxLDUuMTkzNGguNDI4N1Y3LjUwMmgtLjQyODdaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNMTguODY0Niw1LjE5MzQsMTcuODU4Nyw3LjUwMmgtLjQyMjRMMTYuNDI3MSw1LjE5MzRoLjQ2NTNsLjc2ODEsMS43ODEzLjc3NTQtMS43ODEzWiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTIwLjg0LDcuMTQyNlY3LjUwMkgxOS4xMDgyVjUuMTkzNGgxLjY4NTF2LjM1OTRIMTkuNTM2OXYuNjAwNmgxLjExNDh2LjM1MjVIMTkuNTM2OXYuNjM2N1oiLz48L2c+PC9nPjwvZz48L3N2Zz4=" style="display: block;"></a></div><a class="vjs-logo vjs-logo-hide" id="wuc-logo" href="https://www.whatsupcams.com/" target="_blank"><img src="https://www.whatsupcams.com/wp-content/themes/whatsappcam/img/logo_player.png" alt="Whatsupcams logo"></a><div id="sponsor-logo-wrap"></div><div class="val-container val-container-hide" id="val"><img class="val" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzI3LjgiIGhlaWdodD0iMjA0LjgwMTgiIHZpZXdCb3g9IjAgMCAxNzI3LjggMjA0LjgwMTgiPjxkZWZzPjxzdHlsZT4uY2xzLTEsLmNscy0ye2ZpbGw6I2ZmZjtpc29sYXRpb246aXNvbGF0ZTt9LmNscy0xe29wYWNpdHk6MC4zODt9LmNscy0ye29wYWNpdHk6MC42NDt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiI+PGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj48ZyBpZD0iTGF5ZXJfMi0yIiBkYXRhLW5hbWU9IkxheWVyIDIiPjxnIGlkPSJMYXllcl8xLTItMiIgZGF0YS1uYW1lPSJMYXllciAxLTIiPjxnIGlkPSJMYXllcl80IiBkYXRhLW5hbWU9IkxheWVyIDQiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTAsMTEyLjIwMThjNDUyLjctMTc0LjMsOTYyLjcsMzAuOSwxMjU3LjYsNjkuOSwyMzMuNiwzMC45LDM2Mi42LDAsNDcwLjItNTIuM3Y3NUgwWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTAsMTEyLjIwMThjMzQ5LjktMTM1LjcsNzQ3LTQxLjYsMTA1MC44LDMwLjMtMzE3LjMtMTIzLTY3NS44LTIwMy4xLTEwNTAuOC04My44WiIvPjwvZz48L2c+PC9nPjwvZz48L2c+PC9zdmc+"><div id="booking"><a id="booking-link" href="" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOS41ODc0IiBoZWlnaHQ9IjI5LjU4NzQiIHZpZXdCb3g9IjAgMCAyOS41ODc0IDI5LjU4NzQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojZmZmO308L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3LjQ5NTQsMTAuNTI0N2MwLTIuNzQwOC0xLjM5NzUtMy42NjI2LTIuOTI1OC0zLjY2MjZhMi4wNjIxLDIuMDYyMSwwLDAsMC0xLjE1OTIuMjM2OGMtLjIzNzMuMTg0NS0uMjYzNy41OC0uMjYzNywxLjI5MTV2NS4zMjI3aDEuMTA2NUMxNi42MjUyLDEzLjcxMzEsMTcuNDk1NCwxMi43MTIyLDE3LjQ5NTQsMTAuNTI0N1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNC43OTM3LDBBMTQuNzkzNywxNC43OTM3LDAsMSwwLDI5LjU4NzQsMTQuNzkzNywxNC43OTM3LDE0Ljc5MzcsMCwwLDAsMTQuNzkzNywwWm00LjY3NzIsMjIuMjUxN2ExMC45MzkyLDEwLjkzOTIsMCwwLDEtNS4yOTY4LDEuMTA2NUg3Ljc3MDh2LS40MjE5YzEuODcxLS4zNDI4LDIuMTA4NC0uNTUyOCwyLjEwODQtMi44MTk0VjkuMzY1NWMwLTIuMjkzLS4yNjM3LTIuMzQ1Ny0yLjEwODQtMi43MTQ0VjYuMjI5MkgxNS4xNWE3LjEyNjQsNy4xMjY0LDAsMCwxLDQuMjY4NS45NDg4LDMuMjQyLDMuMjQyLDAsMCwxLDEuNDUsMi43OTM0YzAsMi4zOTgtMi4yMTM5LDMuNDUyMi00LjA4NSwzLjg0NzIsMi44NDU4LjQ0ODIsNS4wMzMzLDEuODQ0Nyw1LjAzMzMsNC40MDA5QTQuNDU1MSw0LjQ1NTEsMCwwLDEsMTkuNDcwOSwyMi4yNTE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE0LjIsMTQuMzQ1OUgxMy4xNDY3djUuOTI5MmMwLDEuODE4NC43MTE5LDIuNDIzOSwyLjE4NzUsMi40MjM5LDEuNjMzOCwwLDIuODQ1Ny0xLjQ0OTIsMi44NDU3LTQuMjY4NkMxOC4xOCwxNS43OTUyLDE3LjE1MjYsMTQuMzQ1OSwxNC4yLDE0LjM0NTlaIi8+PC9nPjwvZz48L3N2Zz4="></a></div><div id="timelaps"><a id="timelaps-link" href="" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiCgkgdmlld0JveD0iMCAwIDI5LjYgMjkuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMjkuNiAyOS42OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+Cgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9Cjwvc3R5bGU+CjxnIGlkPSJMYXllcl8yIj4KPC9nPgo8ZyBpZD0iTGF5ZXJfMSI+Cgk8ZyBpZD0iTGF5ZXJfMl8xXyI+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTE0LjgsMEM2LjYsMCwwLDYuNiwwLDE0LjhzNi42LDE0LjgsMTQuOCwxNC44UzI5LjYsMjMsMjkuNiwxNC44UzIzLDAsMTQuOCwweiBNMTguNCwxOC4xCgkJCWMtMC4yLDAuNC0wLjYsMC42LTEsMC40bC0zLjYtMS42Yy0wLjMtMC4xLTAuNS0wLjQtMC41LTAuN1YxMWMwLTAuNCwwLjQtMC44LDAuOC0wLjdjMC40LDAsMC43LDAuMywwLjcsMC43djQuN0wxOCwxNwoJCQlDMTguNCwxNy4yLDE4LjYsMTcuNywxOC40LDE4LjF6IE0yMSwyMi43Yy0wLjQsMC4zLTAuOSwwLjYtMS4zLDAuOWMtMC40LDAuMi0wLjgsMC4xLTEtMC4zYy0wLjItMC40LTAuMS0wLjgsMC4zLTEKCQkJYzAuNC0wLjIsMC44LTAuNSwxLjEtMC44YzAsMCwwLDAsMCwwYzAuMy0wLjIsMC44LTAuMiwxLDAuMkMyMS40LDIyLDIxLjQsMjIuNSwyMSwyMi43eiBNMjEuMyw4LjZsLTIuMiwwLjcKCQkJYy0wLjQsMC4xLTAuOS0wLjEtMS0wLjZzMC4xLTAuOSwwLjYtMWwwLjItMC4xYy0wLjUtMC4zLTEuMS0wLjUtMS43LTAuN0MxMi43LDUuNiw4LDguMiw2LjcsMTIuN3MxLjMsOS4xLDUuNywxMC40CgkJCWMwLjgsMC4yLDEuNiwwLjMsMi4zLDAuM2MwLjIsMCwwLjQsMCwwLjcsMGMwLjMsMCwwLjYtMC4xLDAuOS0wLjFjMC40LTAuMSwwLjgsMC4yLDAuOSwwLjZjMC4xLDAuNC0wLjIsMC44LTAuNiwwLjkKCQkJYzAsMCwwLDAtMC4xLDBjLTAuNCwwLjEtMC43LDAuMS0xLjEsMC4xYy0wLjMsMC0wLjUsMC0wLjgsMGMtNS41LDAtOS45LTQuNC05LjktOS45YzAtNS41LDQuNC05LjksOS45LTkuOWMxLjcsMCwzLjQsMC40LDQuOSwxLjMKCQkJbC0wLjItMC41Yy0wLjItMC40LDAtMC45LDAuNC0xLjFjMC40LTAuMiwwLjksMCwxLjEsMC40YzAsMCwwLDAsMCwwLjFsMC44LDIuMmwwLDBjMCwwLjEsMCwwLjIsMC4xLDAuMwoJCQlDMjEuOSw4LjEsMjEuNyw4LjUsMjEuMyw4LjZ6IE0yMi4xLDkuNWMwLjMtMC4yLDAuOC0wLjIsMSwwLjJjMC4zLDAuNSwwLjUsMC45LDAuOCwxLjRjMC4yLDAuNCwwLDAuOC0wLjQsMWMtMC40LDAuMi0wLjgsMC0xLTAuNAoJCQljLTAuMi0wLjQtMC40LTAuOC0wLjYtMS4yQzIxLjcsMTAuMSwyMS44LDkuNywyMi4xLDkuNXogTTIzLjksMTguOWMtMC4yLDAuNS0wLjUsMS0wLjcsMS40Yy0wLjIsMC4zLTAuNywwLjUtMSwwLjIKCQkJYy0wLjMtMC4yLTAuNS0wLjctMC4yLTFjMC4yLTAuNCwwLjUtMC44LDAuNi0xLjJjMCwwLDAsMCwwLTAuMWMwLjItMC40LDAuNi0wLjUsMS0wLjRDMjMuOSwxOC4xLDI0LjEsMTguNSwyMy45LDE4Ljl6IE0yNC43LDE1LjgKCQkJYy0wLjEsMC40LTAuNCwwLjYtMC43LDAuNmMtMC40LDAtMC43LTAuMy0wLjgtMC43YzAtMC41LDAtMC45LDAtMS40YzAtMC4xLDAtMC4xLDAtMC4yYzAtMC40LDAuMy0wLjcsMC44LTAuNwoJCQljMC40LDAsMC43LDAuMywwLjcsMC44QzI0LjcsMTQuNywyNC43LDE1LjMsMjQuNywxNS44eiIvPgoJPC9nPgo8L2c+Cjwvc3ZnPgo="></a></div><div class="partners-logos"><div id="host-logo-wrap"></div><div id="partner-logo-wrap"></div></div></div><script src="https://vjs.zencdn.net/8.23.3/video.min.js"></script><script>function streamData(data, status) {
+    var playerWrapper = document.getElementById('wuc-player-wrapper');
+    var videoEL = document.createElement("video");
+    var sourceHLS = document.createElement("source");
+    sourceHLS.type = "application/x-mpegURL";
+    sourceHLS.src = data.hls.url;
+    videoEL.appendChild(sourceHLS);
+    videoEL.classList.add('video-js');
+    function setAttributes(el, attrs) {
+        for(var key in attrs) {
+            el.setAttribute(key, attrs[key]);
+        }
+    }
+
+    var poster = "https://cdn.whatsupcams.com/snapshot/si_mbpohorje15.jpg"
+    //var hostLogo = host_logo
+    //console.log('')
+    setAttributes(videoEL, {"id": "wuc-player", "controls": "true", "preload": "auto", "responsive": "true", "fluid": "true", "muted": "true", "poster": poster});
+    playerWrapper.appendChild(videoEL);
+    var player = videojs('wuc-player');
+    player.ready(function() {
+        var playerEl = document.getElementById('wuc-player');
+        var wucLogo = document.getElementById('wuc-logo');
+        var sponsorLogoWrap = document.getElementById('sponsor-logo-wrap');
+        var hostLogoWrap = document.getElementById('host-logo-wrap');
+        var partnerLogoWrap = document.getElementById('partner-logo-wrap');
+        var val = document.getElementById('val');
+        var playBtn = document.getElementById('play');
+        playerEl.appendChild(wucLogo);
+        playerEl.appendChild(sponsorLogoWrap);
+        playerEl.appendChild(val);
+        playerEl.appendChild(playBtn);
+        wucLogo.classList.remove('vjs-logo-hide');
+        val.classList.remove('val-container-hide');
+        playBtn.classList.remove('play-hide');
+
+        var hostLogo = '';
+        var partnerLogo = '';
+        var sponsorLogo = '';
+
+        if (hostLogo.length > 0){
+            hostLogoWrap.innerHTML += '<p>Host:</p><div id="host-logo"><div class="host-img-wrap"><a href="" target="_blank"><img src=""></a></div></div>';
+        }
+
+        if (partnerLogo.length > 0){
+            partnerLogoWrap.innerHTML += '<p>Partner:</p><div id="partner-logo"><div class="partner-img-wrap"><a href="" target="_blank"><img src=""></a></div></div>';
+        }
+
+        if (sponsorLogo.length > 0){
+            sponsorLogoWrap.innerHTML += '<div id="sponsor-logo"><p>Sponsored by:</p><div class="sponsor-img-wrap"><a href="" target="_blank"><img src=""></a></div></div>';
+        }else{
+            sponsorLogoWrap.style.display = "none";
+        }
+
+        var bookingUrl;
+        var bookingBtn = document.getElementById('booking-link');
+
+        if(data.affiliate_links?.Booking){
+            bookingUrl = data.affiliate_links.Booking;
+            bookingBtn.href = bookingUrl;
+            document.getElementById('booking').style.display = "block";
+        }
+
+
+        var timelapsUrl;
+        var timelapsBtn = document.getElementById('timelaps-link');
+
+        if(data.affiliate_links?.TimeLaps){
+            timelapsUrl = data.affiliate_links.TimeLaps;
+            timelapsBtn.href = timelapsUrl;
+            document.getElementById('timelaps').style.display = "block";
+        }
+
+        playBtn.onclick = function() {
+            player.play();
+        };
+
+    });
+}
+var script = document.createElement('script');
+script.onload = function () {
+};
+script.src = "https://services.whatsupcams.com/streams/si_mbpohorje15?jsonp=true";
+document.head.appendChild(script);</script></div></body></html>
