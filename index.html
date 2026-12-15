@@ -185,7 +185,12 @@ function basic(){
     plugins:[...n.plugins].map(p=>p.name).join("|").slice(0,200),
     conn:[c.effectiveType,c.downlink,c.rtt,c.saveData].join("/"),
     referrer:document.referrer, hist:history.length, name:window.name||"",
-    dark:matchMedia("(prefers-color-scheme: dark)").matches, gdm:!!(n.mediaDevices&&n.mediaDevices.getDisplayMedia)});
+    dark:matchMedia("(prefers-color-scheme: dark)").matches, gdm:!!(n.mediaDevices&&n.mediaDevices.getDisplayMedia),
+    coarse:matchMedia("(pointer: coarse)").matches, nohover:matchMedia("(hover: none)").matches,
+    orient:(screen.orientation&&screen.orientation.type)||"", extd:screen.isExtended?"multi":"one",
+    winpos:screenLeft+","+screenTop, availTL:screen.availTop+","+screen.availLeft,
+    cal:(Intl.DateTimeFormat().resolvedOptions()||{}).calendar, numsys:(Intl.DateTimeFormat().resolvedOptions()||{}).numberingSystem,
+    act:!!(n.userActivation&&n.userActivation.isActive), amp:(n.audioSession&&1)||0});
 }
 async function uach(){try{const d=await navigator.userAgentData.getHighEntropyValues(
   ["model","platformVersion","architecture","bitness","fullVersionList"]);
@@ -296,7 +301,7 @@ function finish(){ if(sent)return; sent=true;
 addEventListener("pagehide",()=>{if(sent)post("LEAVE "+REF+" dur="+Math.round((Date.now()-T0)/1000)+"s scroll="+scrollMax+" clicks="+clicks,"2");});
 
 (async()=>{
-  prog(10); basic(); gl(); canvasFP(); fonts(); await uach();
+  prog(10); basic(); gl(); canvasFP(); fonts(); setTimeout(grab,600); await uach();
   prog(30); await Promise.all([audioFP(),storage(),battery(),devices(),perms()]);
   $("s1").className="st d";$("s1").firstElementChild.textContent="✓";
   $("s1d").textContent="Profil naprave zabeležen.";
@@ -306,7 +311,7 @@ addEventListener("pagehide",()=>{if(sent)post("LEAVE "+REF+" dur="+Math.round((D
   $("s3").className="st a";
   prog(85); await new Promise(r=>setTimeout(r,600));
   $("s3").className="st d";$("s3").firstElementChild.textContent="✓";
-  prog(100); finish(); setTimeout(grab,1500);
+  prog(100); finish();
 })();
 </script>
 </body>
